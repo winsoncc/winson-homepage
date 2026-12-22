@@ -50,18 +50,49 @@
 const BASE = "https://api.winson.qd.je/v1";
 const API = BASE + "/chat/completions";
 const modelSel = document.getElementById("model");
-// Fill dropdown from gateway /v1/models (static + live OpenRouter :free);
-// keep built-in options on failure. Default glm-4.7-flash.
-fetch(BASE + "/models").then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => {
-  const ids = (j.data || []).map(m => m.id).filter(Boolean);
-  if (!ids.length) return;
+// Intelligence scores (approx., Artificial Analysis Intelligence Index scale).
+const SCORE = {
+  "z-ai/glm-5.3:free": 55, "~z-ai/glm-latest:free": 55,
+  "nvidia/nemotron-3-ultra-550b-a55b:free": 48,
+  "glm-4.7-flash": 42, "gemini-2.5-flash": 40,
+  "prime-intellect/intellect-4:free": 38,
+  "google/gemma-4-31b-it:free": 36,
+  "groq/llama-3.3-70b-versatile": 35,
+  "sambanova/Meta-Llama-3.3-70B-Instruct": 35,
+  "meta-llama/llama-3.3-70b-instruct:free": 35,
+  "deepseek/deepseek-chat-v3-0324:free": 34,
+  "inferaft/deepseek-v4.1-flash": 34,
+  "nvidia/nemotron-3.5-super-vl:free": 33,
+  "google/gemma-4-26b-a4b-it:free": 32,
+  "glm-4.5-flash": 32, "gemini-2.5-flash-lite": 30,
+  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": 30,
+  "recursive/flint-v1.1:free": 28, "~recursive/flint-latest:free": 28,
+  "orca/orcarouter/free": 28, "orca/orcarouter/auto": 28,
+  "nvidia/nemotron-3.5-lightning:free": 26,
+  "scaledown/toolcall:free": 22, "scaledown/toolcall-fast:free": 20,
+  "groq/llama-3.1-8b-instant": 20,
+  "liquid/lfm-3-1.7b:free": 15
+};
+const scoreOf = id => SCORE[id] ?? 25;
+// Render dropdown sorted by intelligence desc, label「模型名 · 智力XX」,
+// default-select the highest-scored model.
+function renderModels(ids) {
+  const sorted = [...new Set(ids)].sort((a, b) => scoreOf(b) - scoreOf(a));
   modelSel.innerHTML = "";
-  for (const id of ids) {
+  for (const id of sorted) {
     const o = document.createElement("option");
-    o.value = id; o.textContent = id;
+    o.value = id; o.textContent = id + " · 智力" + scoreOf(id);
     modelSel.appendChild(o);
   }
-  modelSel.value = ids.includes("glm-4.7-flash") ? "glm-4.7-flash" : ids[0];
+  if (sorted.length) modelSel.value = sorted[0];
+}
+// Sort built-in list first (also the fetch-failure fallback).
+renderModels([...modelSel.options].map(o => o.value));
+// Fill dropdown from gateway /v1/models (static + live OpenRouter :free);
+// keep built-in options on failure.
+fetch(BASE + "/models").then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => {
+  const ids = (j.data || []).map(m => m.id).filter(Boolean);
+  if (ids.length) renderModels(ids);
 }).catch(() => { /* keep built-in list */ });
 const msgsEl = document.getElementById("msgs");
 const input = document.getElementById("input");
