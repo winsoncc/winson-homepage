@@ -15,6 +15,103 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('is-shown'), 2300);
   }
 
+  function renderCasePreviewBody(app) {
+    if (app.iconType === 'payroll') {
+      return `
+        <div class="pv-head-strip">
+          <span class="pv-pill-green">+ 新员工待核定</span>
+          <span class="pv-head-meta">企微权限 60 分钟核对 · 考勤 23:00 同步</span>
+        </div>
+        <div class="pv-list">
+          <div class="pv-list-row">
+            <div class="pv-row-main"><b>组织架构同步</b><span>集团总部 · 运营各区 · 全院编制</span></div>
+            <span class="pv-status-ok">已同步</span>
+          </div>
+          <div class="pv-list-row">
+            <div class="pv-row-main"><b>全序列自动算薪</b><span>医生 / 护士 / 医助 / 洁牙师 / 行政</span></div>
+            <span class="pv-status-ok">已核算</span>
+          </div>
+          <div class="pv-list-row">
+            <div class="pv-row-main"><b>四级审批与发薪表</b><span>统一口径导出 · 财务直接核对</span></div>
+            <span class="pv-status-blue">可出表</span>
+          </div>
+        </div>`;
+    }
+    if (app.iconType === 'commission') {
+      return `
+        <div class="pv-head-strip">
+          <div class="pv-filter-group">
+            <span class="pv-fchip">全部门店 ▾</span>
+            <span class="pv-fchip">护士/洁牙师 ▾</span>
+            <span class="pv-fchip">已通过 ▾</span>
+          </div>
+          <span class="pv-pill-green">导出 Excel</span>
+        </div>
+        <div class="pv-list">
+          <div class="pv-list-row">
+            <div class="pv-row-main"><i class="pv-tag-em">开发/介绍提成</i><span>东区门诊 · 护士/洁牙师</span></div>
+            <span class="pv-status-ok">已通过</span>
+          </div>
+          <div class="pv-list-row">
+            <div class="pv-row-main"><i class="pv-tag-em">洁牙手工提成</i><span>总院区 · 护士/洁牙师</span></div>
+            <span class="pv-status-ok">已通过</span>
+          </div>
+          <div class="pv-list-row">
+            <div class="pv-row-main"><i class="pv-tag-sky">患者好评激励</i><span>西区门诊 · 自动去重并汇总发薪</span></div>
+            <span class="pv-status-blue">已汇总</span>
+          </div>
+        </div>`;
+    }
+    if (app.iconType === 'clinic-bi') {
+      return `
+        <div class="pv-head-strip">
+          <div class="pv-filter-group">
+            <span class="pv-fchip is-on">全院汇总</span>
+            <span class="pv-fchip">总院区</span>
+            <span class="pv-fchip">东区门诊</span>
+          </div>
+          <span class="pv-head-meta">7 大诊疗类目</span>
+        </div>
+        <div class="pv-bi-bars">
+          <div class="pv-bi-row">
+            <div class="pv-bi-top"><span>种植与全口修复</span><b>核心主力</b></div>
+            <div class="pv-bi-track"><div class="pv-bi-fill" style="width:82%;"></div></div>
+          </div>
+          <div class="pv-bi-row">
+            <div class="pv-bi-top"><span>正畸矫正</span><b>稳定增长</b></div>
+            <div class="pv-bi-track"><div class="pv-bi-fill" style="width:66%;opacity:.86;"></div></div>
+          </div>
+          <div class="pv-bi-row">
+            <div class="pv-bi-top"><span>美学修复与牙周洁牙</span><b>高复购</b></div>
+            <div class="pv-bi-track"><div class="pv-bi-fill" style="width:52%;opacity:.72;"></div></div>
+          </div>
+          <div class="pv-bi-row">
+            <div class="pv-bi-top"><span>牙体补牙 · 儿牙 · 口腔外科</span><b>基础刚需</b></div>
+            <div class="pv-bi-track"><div class="pv-bi-fill" style="width:41%;opacity:.58;"></div></div>
+          </div>
+        </div>`;
+    }
+    return `
+      <div class="pv-head-strip">
+        <span class="pv-pill-amber">企微自动推送</span>
+        <span class="pv-head-meta">审批触发 · 定时巡检</span>
+      </div>
+      <div class="pv-list">
+        <div class="pv-list-row is-accent-amber">
+          <div class="pv-row-main"><b>入职登记审批通过 → 自动发送 Offer</b><span>自动抓取登记信息套版生成并发送</span></div>
+          <span class="pv-status-amber">即时触发</span>
+        </div>
+        <div class="pv-list-row is-accent-amber">
+          <div class="pv-row-main"><b>员工转正申请分阶提醒</b><span>前 15 天提醒员工 · 前 3 天提醒人力专员</span></div>
+          <span class="pv-status-amber">15天/3天</span>
+        </div>
+        <div class="pv-list-row is-accent-amber">
+          <div class="pv-row-main"><b>日报次日复核 & 名单权限巡检</b><span>统计漏交与异动 · 只提示不自动扩权</span></div>
+          <span class="pv-status-ok">每日运行</span>
+        </div>
+      </div>`;
+  }
+
   function renderAppIconSvg(type) {
     if (type === 'payroll') {
       return `
@@ -162,31 +259,31 @@
 
           return `
             <a
+              id="case-${app.iconType}"
               href="${app.appUrl}"
               ${app.targetBlank ? 'target="_blank" rel="noopener noreferrer"' : ''}
               class="app-portal-card reveal-up"
-              style="--app-accent:${app.accent};--app-glow:${app.accent}30;"
+              style="--app-accent:${app.accent};--app-glow:${app.accent}1c;"
             >
               <div class="app-info-col">
                 <div class="app-identity-row">
                   ${renderAppIconSvg(app.iconType)}
                   <div>
-                    <div class="app-badge-kicker">${app.badge}</div>
                     <div class="app-short-name">${app.name}</div>
+                    <div class="app-badge-kicker">${app.fullName}</div>
                   </div>
                 </div>
-                <h3 class="app-full-title">${app.fullName}</h3>
                 <p class="app-tagline">${app.tagline}</p>
                 <div class="app-metrics-strip">${metricsHtml}</div>
-                <span class="app-launch-pill">${app.ctaText || '查看案例演示 ↗'}</span>
+                <span class="app-launch-pill">${app.ctaText || '打开交互演示 ↗'}</span>
               </div>
 
               <div class="app-window-preview">
                 <div class="win-chrome-bar">
                   <div class="win-dots"><i></i><i></i><i></i></div>
-                  <span class="win-url-pill">${app.name} · 脱敏案例界面预览</span>
+                  <span class="win-url-pill">${app.name} · 脱敏界面示意</span>
                 </div>
-                <div class="win-preview-rows">${rowsHtml}</div>
+                <div class="win-preview-rows">${renderCasePreviewBody(app)}</div>
               </div>
             </a>`;
         })
@@ -431,4 +528,45 @@
     );
     document.querySelectorAll('.reveal-up').forEach((el) => observer.observe(el));
   }
+
+  // =========================================================================
+  // SLEEK OPENING CURTAIN ANIMATION
+  // =========================================================================
+  const siteIntro = document.getElementById('site-intro');
+  if (siteIntro) {
+    let introSeen = false;
+    try {
+      introSeen = sessionStorage.getItem('winson_intro_seen') === '1';
+    } catch (_) {}
+
+    if (prefersReducedMotion || introSeen) {
+      siteIntro.classList.add('is-done');
+    } else {
+      try {
+        sessionStorage.setItem('winson_intro_seen', '1');
+      } catch (_) {}
+      requestAnimationFrame(() => siteIntro.classList.add('is-active'));
+      setTimeout(() => siteIntro.classList.add('is-open'), 780);
+      setTimeout(() => siteIntro.classList.add('is-done'), 1580);
+    }
+  }
+
+  // =========================================================================
+  // SMART AUTO-HIDE DOCK ON SCROLL DOWN (prevents blocking cards)
+  // =========================================================================
+  const dockWrapEl = document.querySelector('.dock-wrap');
+  if (dockWrapEl) {
+    let lastScrollY = window.scrollY;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      const nearBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 140;
+      if (nearBottom || y < 140 || y < lastScrollY - 10) {
+        dockWrapEl.classList.remove('is-hidden');
+      } else if (y > lastScrollY + 14) {
+        dockWrapEl.classList.add('is-hidden');
+      }
+      lastScrollY = y;
+    }, { passive: true });
+  }
+
 })();

@@ -84,8 +84,8 @@
       aurora += mix(cyanSilk, irisViolet, uv.x) * ribbon2 * 0.36;
 
       vec2 mp = (uMouse - 0.5) * vec2(uRes.x / min(uRes.x, uRes.y), uRes.y / min(uRes.x, uRes.y));
-      float mGlow = exp(-length(p - mp) * 2.6) * 0.16;
-      aurora += vec3(0.28, 0.62, 1.0) * mGlow;
+      float mGlow = exp(-length(p - mp) * 9.5) * 0.055;
+      aurora += vec3(0.22, 0.56, 0.98) * mGlow;
 
       col += aurora * (1.0 - smoothstep(0.15, 0.75, uScroll) * 0.55);
 

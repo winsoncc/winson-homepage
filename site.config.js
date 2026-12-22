@@ -1,17 +1,17 @@
 /**
  * ============================================================================
- * WINSON 个人品牌介绍页 & 数字化自研产品矩阵配置 (v11)
+ * WINSON 个人主页 & 内部系统案例配置 (v12)
  * ============================================================================
  */
 window.SITE_CONFIG = {
   brandName: "WINSON",
   domainLabel: "winson.qd.je",
-  pageTitle: "WINSON · 独立软件创造者与数字产品设计",
+  pageTitle: "WINSON · 独立开发者与内部业务系统",
 
   navLinks: [
     { label: "关于我", href: "#story" },
-    { label: "案例展示", href: "#apps" },
-    { label: "技术底座", href: "#craft" }
+    { label: "项目案例", href: "#apps" },
+    { label: "技术栈", href: "#craft" }
   ],
   navCta: {
     label: "联系我",
@@ -19,163 +19,163 @@ window.SITE_CONFIG = {
   },
 
   hero: {
-    monogram: "WINSON · DIGITAL CRAFT",
-    headline: "让复杂的世界，<br><span>井然有序地运转。</span>",
+    monogram: "WINSON · BUILDER",
+    headline: "把繁杂的日常业务，<br><span>做成顺手好用的系统。</span>",
     subtitle:
-      "专注把近千人规模的繁杂业务，打磨成清晰、可靠、顺手的数字产品。",
+      "服务近千人规模的医疗团队，从算薪、提成、经营看板到企微自动化，把原本靠人盯、靠表算的活，一个个做成稳定运行的内部工具。",
     primaryBtn: {
-      label: "浏览作品案例 ↓",
+      label: "看项目案例 ↓",
       href: "#apps"
     },
     secondaryBtn: {
-      label: "了解更多",
+      label: "了解背景",
       href: "#story"
     }
   },
 
   story: {
-    kicker: "PORTRAIT · 关于我",
+    kicker: "ABOUT · 关于我",
     paragraphs: [
-      "真正优秀的软件，从不让人察觉背后的复杂。",
-      "相比堆砌技术名词，我更在意一件事：系统能不能真正替团队省下时间、堵住风险。",
-      "独立打通架构设计、核心逻辑与交互体验，把近千人规模的复杂业务运转，沉淀成顺手可靠的数字产品。"
+      "我平时做的，不是拿来凑数的新概念，而是团队每天都在用的内部系统。",
+      "比起堆砌技术名词，我更在意一件事：上线之后，大家是不是真的少加班、少算错、少在群里翻记录。",
+      "从理清业务规则、建表写后端到前端界面，基本都是自己一个人跑通——需求聊明白，很快就能上测试、能落地。"
     ],
     pillars: [
       {
         num: "01",
-        title: "化繁为简的抽象力",
-        desc: "深入理解跨部门、多岗位的真实业务脉络，把高度复杂的规则提炼成清晰稳定的自动化引擎。"
+        title: "先懂业务，再写代码",
+        desc: "算薪口径、提成归属、审批权限这些事，规则理不顺写再多代码也没用。我习惯先跟一线把流程抠清楚，再动手做成自动化。"
       },
       {
         num: "02",
-        title: "端到端独立交付",
-        desc: "一人贯通需求梳理、数据库建模、后端调度服务与高质感前端界面，沟通零损耗，迭代快而准。"
+        title: "一个人从头做到上线",
+        desc: "需求沟通、数据库、后端定时任务到前端页面自己闭环，不用层层传话，改规则、调细节响应都很快。"
       },
       {
         num: "03",
-        title: "经得起凝视的细节",
-        desc: "不仅追求计算结果分毫不差，同样在意每一次点击、切换与反馈时的流畅手感与视觉秩序。"
+        title: "用着顺手，数据对得上",
+        desc: "后台算得准是底线，前台也要让人愿意点。筛选快、状态清、导出直接能用，同事用着不别扭才算做完。"
       }
     ]
   },
 
   appsSection: {
-    kicker: "SELECTED CASE STUDIES · 代表性自研产品",
-    title: "独立构建的数字产品案例",
-    subtitle: "以下为部分代表性落地系统的脱敏展示，涵盖核心核算、专项激励、经营分析与组织协同等场景。点击卡片即可查看演示。",
+    kicker: "SELECTED WORKS · 落地项目",
+    title: "实际跑在业务里的 4 套系统",
+    subtitle: "下面都是真实上线运行过的内部系统（已做数据脱敏）。点任意卡片，可以直接看交互演示。",
     apps: [
       {
         id: "payroll-pro",
-        badge: "01 · ENTERPRISE PAYROLL · 全自动算薪平台",
+        badge: "01 · PAYROLL & HR SYNC · 薪酬核算与组织同步",
         name: "薪资核算系统",
-        fullName: "口腔集团近千人全自动薪资核算平台",
-        tagline: "覆盖近千名医生、护士、医助、洁牙师与行政全序列，将原本横跨 20 天的「前台→人力→财务→董事长」四级算薪审批链压缩至秒级精准出表。",
+        fullName: "多院区全员薪资核算与企微同步平台",
+        tagline: "直连企业微信组织架构、考勤与审批：人事任职与院区权限每 60 分钟自动核对，考勤和审批每晚 23:00 同步。覆盖医生、护士、医助、洁牙师和行政全序列，把原本横跨 20 天的四级算薪压到随时出表。",
         accent: "#38bdf8",
         accentSecondary: "#34d399",
         iconType: "payroll",
         appUrl: "./apps/payroll.html",
         targetBlank: false,
-        ctaText: "查看案例演示 ↗",
+        ctaText: "打开交互演示 ↗",
         metrics: [
-          { val: "近千人", lbl: "多院区全员算薪覆盖" },
-          { val: "20 天 → 秒级", lbl: "前置算薪极致压缩" },
-          { val: "全序列", lbl: "医生/护士/医助/洁牙师" }
+          { val: "近千人", lbl: "多院区全员覆盖" },
+          { val: "每 60 分钟", lbl: "企微架构与权限核对" },
+          { val: "23:00", lbl: "每日自动同步考勤审批" }
         ],
         previewRows: [
           { left: "医生序列（种植/正畸/全科）", mid: "多院区业绩与规则自动核算", status: "已核算", ok: true },
-          { left: "护士 / 医助 / 洁牙师", mid: "底薪 + 专项激励自动汇入 + 津贴", status: "已核算", ok: true },
-          { left: "四级审批与发薪出表", mid: "统一口径出表，护航财务与董事长终审", status: "可发放", ok: false }
+          { left: "护士 / 医助 / 洁牙师", mid: "底薪 + 专项提成自动汇入", status: "已核算", ok: true },
+          { left: "四级审批与发薪出表", mid: "统一口径出表，财务直接核对", status: "可发放", ok: false }
         ]
       },
       {
         id: "commission-hub",
-        badge: "02 · INCENTIVE & COMMISSION · 医护激励与提成核算",
+        badge: "02 · COMMISSION LEDGER · 提成登记与查询",
         name: "提成手工系统",
-        fullName: "护士与洁牙师好评激励及项目提成核算",
-        tagline: "服务一线护士、医助与洁牙师的日常专项激励管理：统一登记患者好评奖励与洁牙项目提成，规则后台灵活配置，月底自动汇总同步至薪资系统。",
+        fullName: "医护好评激励与项目提成查询台",
+        tagline: "给一线护士、医助和洁牙师用的日常提成工具。开发介绍提成、洁牙手工提成和患者好评激励统一在线提交与审核，支持按门店、品类、角色、日期筛选查询，一键导出 Excel 并自动汇总进月底薪资表。",
         accent: "#10b981",
         accentSecondary: "#34d399",
         iconType: "commission",
         appUrl: "./apps/commission.html",
         targetBlank: false,
-        ctaText: "查看案例演示 ↗",
+        ctaText: "打开交互演示 ↗",
         metrics: [
-          { val: "好评激励", lbl: "自动核验去重归属" },
-          { val: "项目提成", lbl: "规则灵活配置自动算" },
-          { val: "直连发薪", lbl: "月底自动汇总同步" }
+          { val: "多维筛选", lbl: "门店 / 品类 / 角色 / 日期" },
+          { val: "一键导出", lbl: "Excel 明细直接对账" },
+          { val: "直连发薪", lbl: "审核通过月底自动汇总" }
         ],
         previewRows: [
-          { left: "护士 / 医助好评激励", mid: "患者好评规范登记与自动去重核验", status: "已核算", ok: true },
-          { left: "洁牙师专项提成核算", mid: "口碑好评与洁牙项目统一归集核算", status: "已核算", ok: true },
-          { left: "月度个人提成汇总单", mid: "告别群截图翻记录，自动同步薪资表", status: "已对接", ok: false }
+          { left: "开发 / 介绍提成", mid: "护士 / 洁牙师 · 东区门诊", status: "已通过", ok: true },
+          { left: "洁牙手工提成", mid: "护士 / 洁牙师 · 总院区", status: "已通过", ok: true },
+          { left: "患者好评激励", mid: "自动去重核验 · 直连薪资表", status: "已汇总", ok: false }
         ]
       },
       {
         id: "clinic-bi",
-        badge: "03 · CLINIC BI & ANALYTICS · 门店经营分析",
+        badge: "03 · CLINIC BI · 门店经营分析",
         name: "门店经营管理系统",
-        fullName: "口腔全品类诊疗结构与门店经营分析看板",
-        tagline: "整合口腔临床业务数据，自动生成多维度经营结构看板，直观洞察各门店种植、正畸、美学修复、补牙、牙周洁牙、儿牙及口腔外科等核心品类分布。",
+        fullName: "口腔全品类诊疗结构与门店看板",
+        tagline: "把各院区的临床业务数据归拢到同一套口径下，按种植、正畸、美学修复、补牙、牙周洁牙、儿牙、口外 7 大类目拆开看。打开就能横向对比各门店的营收结构和主力项目走势，不用等月底人工拼表。",
         accent: "#a855f7",
         accentSecondary: "#c084fc",
         iconType: "clinic-bi",
         appUrl: "./apps/clinic-bi.html",
         targetBlank: false,
-        ctaText: "查看案例演示 ↗",
+        ctaText: "打开交互演示 ↗",
         metrics: [
-          { val: "7 大科室", lbl: "口腔全临床品类覆盖" },
-          { val: "多院区", lbl: "经营结构横向对比" },
-          { val: "可视化", lbl: "一眼看清主力项目" }
+          { val: "7 大类目", lbl: "临床诊疗口径统一" },
+          { val: "多院区对比", lbl: "横向看清门店差异" },
+          { val: "免手工拼表", lbl: "经营数据随时可查" }
         ],
         previewRows: [
-          { left: "种植 / 全口 / 正畸 / 美学修复", mid: "高价值核心项目占比与门店态势", status: "实时洞察", ok: true },
-          { left: "牙体补牙 / 牙周洁牙 / 儿牙 / 口外", mid: "基础刚需与全生命周期诊疗分布", status: "实时洞察", ok: true },
-          { left: "多门店经营结构横向对比", mid: "统一临床类目口径，辅助运营决策", status: "一目了然", ok: false }
+          { left: "种植 / 正畸 / 美学修复", mid: "高客单核心项目占比与走势", status: "实时更新", ok: true },
+          { left: "补牙 / 洁牙 / 儿牙 / 口外", mid: "基础刚需与全周期诊疗分布", status: "实时更新", ok: true },
+          { left: "多门店横向对比", mid: "统一类目口径，辅助经营复盘", status: "已同步", ok: false }
         ]
       },
       {
         id: "growth-hub",
-        badge: "04 · WORKFLOW SUITE · 组织数字化协同",
+        badge: "04 · WECOM AUTOMATION · 企微人事协同",
         name: "员工成长助手",
-        fullName: "企业微信入职、转正提醒与考核平台",
-        tagline: "无缝衔接企业微信生态，覆盖新员工入职建档、试用期到期双向提醒员工与 HR 办理转正、每日 09:00 考核判分与晚间日报汇总。",
+        fullName: "自动发 Offer、转正提醒与企微巡检助手",
+        tagline: "跑在企业微信里的人事协同助手：入职登记审批一通过，自动抓取信息生成并发送 Offer；试用期满前 15 天提醒员工提交转正申请、前 3 天提醒对应人力专员跟进；同时负责每日 09:00 考核、晚间日报次日复核及名单权限变动巡检。",
         accent: "#f59e0b",
         accentSecondary: "#fde68a",
         iconType: "growth",
         appUrl: "./apps/growth.html",
         targetBlank: false,
-        ctaText: "查看案例演示 ↗",
+        ctaText: "打开交互演示 ↗",
         metrics: [
-          { val: "09:00", lbl: "每日准时出题判分" },
-          { val: "双向提醒", lbl: "员工 & HR 转正节点" },
-          { val: "4 合 1", lbl: "入职 · 转正 · 考核 · 日报" }
+          { val: "自动发 Offer", lbl: "入职审批通过即发" },
+          { val: "15 天 / 3 天", lbl: "员工 & 人力专员分阶提醒" },
+          { val: "全天候巡检", lbl: "考核 · 日报 · 权限变动" }
         ],
         previewRows: [
-          { left: "新员工入职与转正提醒", mid: "资料归档 + 转正前双向提醒员工与 HR", status: "运行中", ok: true },
-          { left: "09:00 每日业务考核", mid: "自动派卷、判分并推送主管", status: "准时触发", ok: true },
-          { left: "晚间团队日报中枢", mid: "全员进度聚合与归档同步", status: "运行中", ok: true }
+          { left: "入职审批 → 自动发 Offer", mid: "自动抓取登记信息，通过即发", status: "自动触发", ok: true },
+          { left: "转正申请分阶提醒", mid: "前 15 天提醒员工 · 前 3 天提醒人力专员", status: "双向闭环", ok: true },
+          { left: "日报复核与权限巡检", mid: "名单异动提醒 · 连续未交预警", status: "每日运行", ok: true }
         ]
       }
     ]
   },
 
   craftSection: {
-    kicker: "ENGINEERING",
-    title: "纯粹、稳健的技术底座",
+    kicker: "STACK · 技术栈",
+    title: "干活趁手的几样工具",
     items: [
-      { title: "Python 薪资与经营数据引擎", sub: "复杂业务规则建模 · 经营结构聚合分析 · 提成自动汇总" },
-      { title: "Node.js 实时任务编排", sub: "高可靠定时调度器 · 转正与考评提醒队列 · 轻量高性能服务" },
-      { title: "企业微信深度集成", sub: "组织架构同步 · 入职转正自动跟进 · 主管实时通知闭环" },
-      { title: "轻量前端与实时图形", sub: "零臃肿依赖 · WebGL 实时光影着色器 · 极致响应速度" }
+      { title: "Python 数据与算薪引擎", sub: "多岗位薪资规则计算 · 提成汇总核对 · 经营类目聚合" },
+      { title: "Node.js 定时调度服务", sub: "Offer 自动发送 · 转正节点提醒 · 日报次日复核任务" },
+      { title: "企业微信深度对接", sub: "组织架构与权限每小时核对 · 审批回调触发 · 定向推送" },
+      { title: "轻量 Web 前端界面", sub: "少冗余包袱 · 筛选导出响应快 · 电脑和手机都顺手" }
     ]
   },
 
   contact: {
-    headline: "期待与你交流。",
-    subline: "无论是探讨产品合作、系统定制，还是单纯聊聊软件工程与设计，欢迎扫码加微信或直接发邮件联系。",
+    headline: "有想法，随时聊。",
+    subline: "不管是聊内部系统定制、提效工具，还是单纯交流开发经验，直接扫码加微信或发邮件都可以。",
     wechatQrImage: "./assets/wechat-qr.jpg",
     wechatTip: "微信扫一扫 / 手机端长按识别",
-    wechatSubTip: "请注明来意（产品合作 / 技术交流）",
+    wechatSubTip: "备注一下来意就好（交流 / 合作）",
     email: "hello@winson.qd.je",
     github: "https://github.com/winsoncc/winson-homepage",
     copyright: "© 2026 WINSON · winson.qd.je"
