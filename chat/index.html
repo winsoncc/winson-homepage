@@ -98,6 +98,7 @@
   <div class="logo">W</div>
   <div class="brand"><b>Winson AI</b><span>免费模型 · 自建网关 · winson.qd.je</span></div>
   <select id="model" title="选择模型（按智力排序）">
+    <option value="cf/gpt-oss-120b">cf/gpt-oss-120b</option>
     <option value="glm-4.7-flash">GLM-4.7-Flash（免费）</option>
     <option value="glm-4.5-flash">GLM-4.5-Flash（免费）</option>
     <option value="deepseek/deepseek-chat-v3-0324:free">DeepSeek V3（OpenRouter 免费）</option>
@@ -155,8 +156,10 @@ const SCORE = {
   "liquid/lfm-3-1.7b:free": 15
 };
 const scoreOf = id => SCORE[id] ?? 25;
-// Render dropdown sorted by intelligence desc, label「模型名 · 智力XX」,
-// default-select the highest-scored model.
+// Render dropdown sorted by intelligence desc, label「模型名 · 智力XX」.
+// Default-select cf/gpt-oss-120b (stable, own quota) instead of the
+// top-scored free-pool model, which frequently 429s; fall back to highest.
+const DEFAULT_MODEL = "cf/gpt-oss-120b";
 function renderModels(ids) {
   const sorted = [...new Set(ids)].sort((a, b) => scoreOf(b) - scoreOf(a));
   modelSel.innerHTML = "";
@@ -165,7 +168,7 @@ function renderModels(ids) {
     o.value = id; o.textContent = id + " · 智力" + scoreOf(id);
     modelSel.appendChild(o);
   }
-  if (sorted.length) modelSel.value = sorted[0];
+  if (sorted.length) modelSel.value = sorted.includes(DEFAULT_MODEL) ? DEFAULT_MODEL : sorted[0];
 }
 // Sort built-in list first (also the fetch-failure fallback).
 renderModels([...modelSel.options].map(o => o.value));
