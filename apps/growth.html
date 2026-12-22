@@ -11,7 +11,7 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>员工成长助手 — 入职、转正提醒与每日考核平台案例展示 | WINSON</title>
+  <title>员工成长助手 — 自动发 Offer、转正申请提醒与考核平台 | WINSON</title>
   <link rel="canonical" href="https://winson.qd.je/apps/growth.html" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
@@ -252,20 +252,97 @@
     .panel-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 6px; }
     .panel-sub { font-size: 13px; color: var(--sub); margin-bottom: 20px; }
 
-    .cron-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+    .panel {
+      display: flex;
+      flex-direction: column;
     }
-    .cron-card {
-      padding: 14px;
+    .flow-timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-left: 22px;
+    }
+    .flow-timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 14px;
+      bottom: 14px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.75), rgba(245, 158, 11, 0.14));
+    }
+    .flow-step {
+      position: relative;
+      padding: 14px 16px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.035);
+      background: rgba(255, 255, 255, 0.032);
       border: 1px solid var(--border);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
-    .cron-t { font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700; color: var(--amber); }
-    .cron-n { font-size: 13.5px; font-weight: 600; margin: 4px 0 2px; }
-    .cron-s { font-size: 11.5px; color: var(--sub); line-height: 1.5; }
+    .flow-step:hover {
+      border-color: rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.045);
+    }
+    .flow-step::before {
+      content: "";
+      position: absolute;
+      left: -20px;
+      top: 18px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.65);
+    }
+    .flow-step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+    .flow-t {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--amber);
+      background: rgba(245, 158, 11, 0.12);
+      padding: 2px 9px;
+      border-radius: 99px;
+    }
+    .flow-who {
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+    .flow-n {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 5px;
+    }
+    .flow-s {
+      font-size: 12.8px;
+      color: #cbd5e1;
+      line-height: 1.66;
+    }
+    .hr-value-box {
+      margin-top: auto;
+      padding: 13px 15px;
+      border-radius: 13px;
+      background: rgba(56, 189, 248, 0.07);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #bae6fd;
+    }
+    .hr-value-box strong {
+      color: #ffffff;
+    }
+    .flow-spacer {
+      height: 14px;
+    }
 
     .wecom-stack {
       display: flex;
@@ -330,12 +407,12 @@
 </head>
 <body>
   <header class="app-topbar">
-    <a href="../index.html#apps" class="back-pill">← 返回 WINSON 主页</a>
+    <a href="../index.html#case-growth" class="back-pill">← 返回 WINSON 主页</a>
     <div class="app-brand">
       <span class="app-icon-sm">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
       </span>
-      <span>员工成长助手 · 入职、转正提醒与考核平台</span>
+      <span>员工成长助手 · 自动发 Offer、转正申请与考核平台</span>
     </div>
     <span class="showcase-pill"><span class="showcase-dot"></span>产品案例展示 · 脱敏示例</span>
   </header>
@@ -344,14 +421,14 @@
     <section class="case-banner">
       <div>
         <div class="case-kicker">CASE STUDY · 案例概览</div>
-        <h1 class="case-title">企业微信入职建档、转正双向提醒、每日考核与日报调度</h1>
+        <h1 class="case-title">企业微信自动发 Offer、转正申请提醒、每日考核与日报调度</h1>
         <p class="case-desc">
-          围绕人事与团队管理中“入职资料难催收、试用期转正节点易遗漏、每日培训难闭环、晚间日报汇总耗时”四大痛点，基于 Node.js 定时调度引擎与企业微信深度集成打造全链路助手。
+          围绕人事与团队管理中“手工改模板发 Offer 易出错、试用期转正节点易遗漏、每日培训难闭环、晚间日报汇总耗时”四大痛点，基于 Node.js 定时调度引擎与企业微信深度集成打造全链路助手。
         </p>
       </div>
       <div class="case-tags">
-        <span class="case-tag">转正双向提醒</span>
-        <span class="case-tag">Node.js 定时调度</span>
+        <span class="case-tag">审批通过自动发 Offer</span>
+        <span class="case-tag">转正 15 天 / 3 天提醒</span>
         <span class="case-tag">企业微信集成</span>
       </div>
     </section>
@@ -359,38 +436,38 @@
     <!-- BEFORE VS AFTER & RISK CONTROL -->
     <section class="impact-grid">
       <div class="impact-card is-before">
-        <span class="impact-badge">改造前 · 人工盯表跟进</span>
-        <div class="impact-title">群里反复催收，节点全靠人工记</div>
+        <span class="impact-badge">改造前 · 人工盯表发函</span>
+        <div class="impact-title">手工改 Offer 易填错，转正全靠人工记</div>
         <ul class="impact-list">
-          <li>• <strong>转正易漏办：</strong>人员一多，试用期满日期全靠 HR 手工翻花名册，稍不留神就临期甚至超期。</li>
-          <li>• <strong>跟进碎片化：</strong>入职证件催交、每日业务抽测与晚间日报分散在多个微信群，难以汇总沉淀。</li>
+          <li>• <strong>发 Offer 耗费人工：</strong>每次录用都要手工对照入职登记表逐项填模板、导出再发送，耗时且易填错字段。</li>
+          <li>• <strong>转正易漏办：</strong>人员一多，试用期满日期全靠人力专员翻花名册，临期才发现来不及走完转正申请。</li>
         </ul>
       </div>
 
       <div class="impact-card is-after">
         <span class="impact-badge">改造后 · 企微自动闭环</span>
-        <div class="impact-title">系统按日历巡检，准时触达相关人</div>
+        <div class="impact-title">审批触发发 Offer，节点精准分阶触达</div>
         <ul class="impact-list">
-          <li>• <strong>转正双端自动提醒：</strong>到期前 30/15/7 天自动同步提醒员工本人与 HR，提前启动述职评估。</li>
-          <li>• <strong>全周期在线留痕：</strong>入职资料自动归档，每日 09:00 准时派卷判分，晚间日报自动聚合推送主管。</li>
+          <li>• <strong>入职审批通过自动发 Offer：</strong>自动抓取入职登记信息套版生成 Offer，审批一过立即自动发送给入职员工。</li>
+          <li>• <strong>转正申请 15 天 / 3 天提醒：</strong>试用期满前 15 天提醒员工提交转正申请，前 3 天提醒对应人力专员跟进闭环。</li>
         </ul>
       </div>
 
       <div class="impact-card is-risk">
         <span class="impact-badge">堵住的核心风险</span>
-        <div class="impact-title">守住用工合规底线与团队培养闭环</div>
+        <div class="impact-title">守住录用准确度与用工合规底线</div>
         <ul class="impact-list">
-          <li>• <strong>规避试用期超期合规风险：</strong>避免因遗漏转正节点导致过期评估、薪资调档延迟等劳动用工隐患。</li>
-          <li>• <strong>杜绝入职档案缺失：</strong>身份资质与制度签收自动核验归档，避免后期审计缺件。</li>
-          <li>• <strong>防止培训流于形式：</strong>每日准时考核并量化薄弱知识点，让主管实时掌握新人成长进度。</li>
+          <li>• <strong>杜绝 Offer 字段人工差错：</strong>直接从已审批的入职登记单自动抓取数据，避免岗位、入职日或条款误填。</li>
+          <li>• <strong>规避试用期超期合规风险：</strong>15 天员工先发起 + 3 天人力专员兜底提醒，彻底杜绝转正漏办与调档延迟。</li>
+          <li>• <strong>培训与日常管理留痕：</strong>每日 09:00 考核判分与晚间日报自动归档，让主管实时掌握新人成长进度。</li>
         </ul>
       </div>
     </section>
 
     <div class="module-switcher" id="mod-tabs">
-      <button type="button" class="mod-tab is-active" data-mod="probation">转正到期双向提醒</button>
+      <button type="button" class="mod-tab is-active" data-mod="probation">转正申请提醒（15天/3天）</button>
+      <button type="button" class="mod-tab" data-mod="onboard">自动发 Offer & 入职</button>
       <button type="button" class="mod-tab" data-mod="exam">09:00 每日考核</button>
-      <button type="button" class="mod-tab" data-mod="onboard">新员工入职归档</button>
       <button type="button" class="mod-tab" data-mod="daily">晚间日报与调度</button>
     </div>
 
@@ -406,106 +483,169 @@
 
       const MODULES = {
         probation: {
-          leftTitle: '试用期转正节点自动追踪与双向提醒',
-          leftSub: '入职建档时自动计算转正日期，到期前分阶段同步提醒员工本人与 HR 负责人，彻底避免超期漏办',
+          leftTitle: '员工转正申请与 15 天 / 3 天分阶提醒',
+          leftSub: '这套机制核心解决 HR 最头疼的“花名册漏看、口头催不动、临期赶审批”问题——入职建档时自动算好到期日，按节点分别推给本人和对应人力专员，全程不用人工盯表。',
           cards: [
-            { t: '转正前 30 天', n: 'HR 预警清单推送', s: '提前汇总下月待转正人员名单，便于 HR 提前安排面谈与评估' },
-            { t: '转正前 15 天', n: '提醒员工准备转正材料', s: '自动推送转正述职模板与考核入口至员工个人企业微信' },
-            { t: '转正前 7 天', n: '员工 & HR 双向跟进', s: '未提交申请自动再次提醒员工，并同步进度给 HR 与直属主管' },
-            { t: '到期日 09:00', n: '转正结果归档确认', s: '提醒 HR 核对转正审批、薪资调档与正式员工档案更新' }
+            {
+              t: 'STEP 01 · 转正前 15 天',
+              who: '触达：员工本人',
+              n: '自动提醒员工发起转正申请',
+              s: '系统每天巡检在职试用期花名册，距离到期满 15 天时，企微自动给员工本人发消息并附带转正申请入口与述职模板，不用 HR 挨个微信私聊提醒，也不怕员工忘记自己哪天转正。'
+            },
+            {
+              t: 'STEP 02 · 审批流联动',
+              who: '触达：直属主管',
+              n: '在线提交转正申请与主管评语',
+              s: '员工提交转正申请后直接进入企微审批流，直属主管在线填写试用期考核意见与是否同意转正，所有过程留痕可查，彻底告别纸质表来回传递和群里截图找记录。'
+            },
+            {
+              t: 'STEP 03 · 转正前 3 天',
+              who: '触达：对应院区人力专员',
+              n: '精准路由提醒对应人力专员兜底跟进',
+              s: '如果距离到期只剩 3 天，系统会按院区/部门自动匹配对应的人力专员推送待办提醒，明确标出“未提交”还是“卡在主管审批”，方便人力专员集中催办，把超期风险提前掐掉。'
+            },
+            {
+              t: 'STEP 04 · 归档与调档',
+              who: '联动：薪酬核算系统',
+              n: '审批通过自动更新状态并衔接次月算薪',
+              s: '转正审批一通过，员工状态自动由试用转为正式并归档记录，次月薪资核算系统同步读取转正生效日期，不再出现“人已转正但财务/算薪还按试用期发”的尴尬。'
+            }
           ],
+          valueNote: '<strong>为什么这个闭环省事：</strong>以前几十个院区几百号人，人力专员每周都要翻表算谁快到期，再逐个问员工和主管；现在员工先收到、专员后兜底，既不打扰正常流程，又能把漏办率压到零。',
           cardsRight: [
             {
               isHr: false,
-              badge: '企业微信推送 · 发给员工本人',
-              title: '【转正温馨提醒】距离您的试用期满还有 15 天',
+              badge: '企微推送 · 转正前 15 天发给员工本人',
+              title: '【转正申请提醒】距离您的试用期满还有 15 天',
               rows: [
                 ['员工姓名 / 岗位', '林*雯 · 市场咨询师'],
                 ['预计转正日期', '2026-12-21（剩余 15 天）'],
-                ['待办事项', '提交试用期工作总结与转正申请']
+                ['待办动作', '点击下方入口提交转正申请与工作总结']
               ]
             },
             {
               isHr: true,
-              badge: '企业微信推送 · 发给 HR 负责人',
-              title: '【HR 转正待办预警】本月有 3 位员工即将期满',
+              badge: '企微推送 · 转正前 3 天发给对应人力专员',
+              title: '【人力专员兜底提醒】有员工距离试用期满仅剩 3 天',
               rows: [
-                ['15 天内到期', '林*雯（咨询部）、陈*明（总院护理）'],
-                ['7 天内到期', '黄*婷（东区前台）— 待主管评语'],
-                ['建议动作', '发起转正面谈评估并同步薪资调档']
+                ['待跟进员工', '黄*婷（前台序列）· 剩余 3 天到期'],
+                ['当前卡点', '员工已提交申请，待主管确认评语'],
+                ['路由规则', '按所属院区自动推送至对应人力专员']
               ]
             }
           ],
-          log: '展示说明：系统每天自动巡检人事花名册中的入职日期与试用期时长，在关键时间节点双向触达员工本人与 HR，防止合规风险与转正遗漏。'
+          log: '运行机制：每天定时扫描全员试用期到期日——15 天前推本人启动申请，3 天前推对应人力专员兜底核验，守住用工合规底线。'
         },
-        exam: {
-          leftTitle: '每日 09:00 业务考核自动化流水线',
-          leftSub: '定时抽题派发、提交即刻判分、部门成绩单实时同步对应主管',
+        onboard: {
+          leftTitle: '入职登记审批通过 → 自动抓取信息发送 Offer',
+          leftSub: '把“录用审批通过 → 人工改 Word 模板 → 核对姓名岗位薪资 → 手动发给新人”这段最容易出错、最重复的活完全自动化。',
           cards: [
-            { t: '08:55 CRON', n: '题库组卷预热', s: '按岗位序列拉取当日考核题目' },
-            { t: '09:00 CRON', n: '企业微信准时派卷', s: '全员卡片触达，支持手机秒答' },
-            { t: '09:30 CRON', n: '未交卷温馨提醒', s: '自动识别未完成名单定向提醒' },
-            { t: '10:00 CRON', n: '主管成绩单汇总推送', s: '平均分、满分榜与薄弱题统计' }
+            {
+              t: 'STEP 01 · 入职登记',
+              who: '触发源：入职登记审批单',
+              n: '新人填写入职登记并发起内部审批',
+              s: '候选人或招聘专员在线完成入职登记信息录入，提交后走完内部用人及薪酬审批流程，所有字段结构化入库，不再靠聊天记录零散收集。'
+            },
+            {
+              t: 'STEP 02 · 自动抓取',
+              who: '执行：企微审批回调监听',
+              n: '审批通过瞬间自动抓取登记字段',
+              s: '系统实时监听入职登记审批结果，一旦状态变为“已通过”，自动抓取该员工的姓名、录用岗位、所属院区、报到日期、试用期与联系方式等关键信息，零人工复制粘贴。'
+            },
+            {
+              t: 'STEP 03 · 自动发 Offer',
+              who: '触达：入职员工本人',
+              n: '自动套版生成并发送正式 Offer',
+              s: '按标准录用通知书模板自动填入抓取到的员工信息，生成正式 Offer 后直接自动发送给入职员工，并同步回传发送回执给招聘/人事负责人，既快又不会填错人名或日期。'
+            },
+            {
+              t: 'STEP 04 · 后续串联',
+              who: '联动：入职指引 & 转正队列',
+              n: '自动归档并写入 15 天 / 3 天转正提醒',
+              s: 'Offer 发送完成后，系统自动把该员工纳入入职欢迎语、入职指引推送名单，并在报到建档后自动排入试用期转正提醒队列，形成从发 Offer 到转正的完整 HR 闭环。'
+            }
           ],
+          valueNote: '<strong>为什么这个闭环省事：</strong>旺季批量招人时，HR 再也不用一份份手动改 Offer 模板、反复核对有没有把上个人的名字忘删；审批通过几秒内自动发出，准确率 100%。',
           cardsRight: [
             {
               isHr: false,
-              badge: '企业微信机器人 · 主管通知卡片示例',
+              badge: '自动发 Offer 引擎 · 审批通过即时触发',
+              title: '【Offer 已自动发送】入职登记审批已通过',
+              rows: [
+                ['自动抓取信息', '陈*明 · 护理岗位 · 报到日 2026-12-28'],
+                ['触发条件', '入职登记审批单已通过（零人工干预）'],
+                ['发送结果', '已自动生成正式 Offer 并送达入职员工']
+              ]
+            },
+            {
+              isHr: true,
+              badge: '人事联动 · 后续节点已自动排期',
+              title: '【入职归档与转正计划已同步建立】',
+              rows: [
+                ['入职指引推送', '已加入报到当日欢迎语与指引队列'],
+                ['转正提醒排期', '已自动排入 15 天员工 + 3 天人力专员提醒']
+              ]
+            }
+          ],
+          log: '运行机制：只要入职登记审批一通过，后台自动抓字段、套模板、发 Offer 并回执，同时自动串联后续入职与转正节点。'
+        },
+        exam: {
+          leftTitle: '每日 09:00 业务考核自动化流水线',
+          leftSub: '把新人和一线岗位的日常业务抽测做成定时自动跑的闭环，主管不用每天手动出题、催交、批改和统计分数。',
+          cards: [
+            { t: '08:55 定时', who: '后台题库服务', n: '按岗位自动组卷预热', s: '根据咨询、护理、前台等不同岗位序列自动抽取当日题目，避免所有人答同一套无关试题。' },
+            { t: '09:00 定时', who: '触达：应考员工', n: '企微卡片准时派卷，手机秒答', s: '每天早上 9 点整推送到员工企业微信，点开即答、提交即判分并展示错题解析。' },
+            { t: '09:30 定时', who: '触达：未交卷人员', n: '自动识别未交名单定向提醒', s: '只提醒还没提交的人，不打扰已经交卷的同事，省去主管在群里一遍遍 @ 全员。' },
+            { t: '10:00 定时', who: '触达：部门主管', n: '汇总战报与薄弱点推送主管', s: '自动汇总完成率、平均分、满分榜和高频错题，主管一眼看清团队哪块业务话术还不过关。' }
+          ],
+          valueNote: '<strong>为什么这个闭环省事：</strong>培训考核最怕虎头蛇尾，靠人天天盯最多坚持两周；交给定时引擎后，每天准点出题、判分、出战报，完全不用人工操心。',
+          cardsRight: [
+            {
+              isHr: false,
+              badge: '企微机器人 · 主管通知卡片示例',
               title: '【每日考核战报】市场咨询一部（100% 已完成）',
               rows: [
                 ['团队平均得分', '94.5 分'],
                 ['满分人员', '林*雯、郑*琪、周*宁 等 8 人'],
-                ['重点巩固知识点', '正畸分期方案沟通规范']
+                ['高频薄弱知识点', '正畸分期方案沟通规范']
               ]
             }
           ],
-          log: '展示说明：实际运行中，系统每日 09:00 准时触发派卷与自动判分，并将汇总战报定向推送至各部门主管。'
-        },
-        onboard: {
-          leftTitle: '新员工入职跟进与资料归档闭环',
-          leftSub: '入职首日自动触发指引，证件与合同资料收集进度一目了然，同时自动写入转正提醒日历',
-          cards: [
-            { t: 'DAY 1 · 09:30', n: '欢迎卡与资料清单下发', s: '自动发送入职填写入口' },
-            { t: 'AUTO ARCHIVE', n: '结构化人事建档', s: '资料自动分类归档并生成转正节点' },
-            { t: 'DAY 3 · 10:00', n: '试用期制度学习跟进', s: '定向推送岗位必读手册' },
-            { t: 'DAY 7 · 17:00', n: '首周融入度回访推送', s: '反馈同步导师与人事负责人' }
-          ],
-          cardsRight: [
-            {
-              isHr: false,
-              badge: '企业微信机器人 · 入职建档回执示例',
-              title: '【新员工归档完成】本周新增 5 人资料已齐全',
-              rows: [
-                ['身份与资质证件核验', '5 / 5 已归档'],
-                ['电子制度签收确认', '5 / 5 已完成'],
-                ['转正提醒计划', '已自动排入 3 个月试用期提醒队列']
-              ]
-            }
-          ],
-          log: '展示说明：新员工提交资料后自动结构化归档并联动转正排期，告别人工在群里反复催收照片与表格。'
+          log: '运行机制：每日 09:00 准时触发派卷与自动判分，10:00 将汇总战报定向推送至各部门主管。'
         },
         daily: {
-          leftTitle: '晚间日报汇总与全天候定时调度',
-          leftSub: '多项定时任务覆盖早中晚全周期，稳定运行零遗漏',
+          leftTitle: '日报次日复核与名单权限巡检',
+          leftSub: '每天自动核对日报提交、数据缺失、连续未交与人员岗位异动，查出异常只提醒不越权自动改权限。',
           cards: [
-            { t: '18:00 CRON', n: '下班前日报填写提醒', s: '按部门模板轻量化填报' },
-            { t: '20:30 CRON', n: '部门日报聚合摘要', s: '自动汇总当日核心业务进展' },
-            { t: '21:00 CRON', n: '管理层晚间简报推送', s: '跨部门数据一屏掌握' },
-            { t: '02:00 CRON', n: '数据库增量备份与巡检', s: '每日凌晨自动归档校验' }
+            { t: '18:00 提醒', who: '触达：填报人员', n: '下班前日报填报提醒', s: '按部门模板轻量化填报，减少群里接龙和手工复制统计，数据直接结构化沉淀。' },
+            { t: '次日复核', who: '触达：管理层', n: '日报漏交与数据异常自动核验', s: '次日自动统计已交/未交人数、初诊/实收待核实份数，并把连续三天无提交记录的人员自动标出。' },
+            { t: '每日巡检', who: '触达：系统管理员', n: '人员入离调转与权限变动核对', s: '自动比对新纳入成员、岗位或部门调整、离岗人员以及考试漏发记录，防止人员变动后权限错配。' },
+            { t: '安全边界', who: '风控原则', n: '只提示异常，绝不自动扩权或补发', s: '巡检发现异动后仅推送给管理员人工复核，明确不自动扩大权限或静默补发，兼顾效率与权限安全。' }
           ],
+          valueNote: '<strong>为什么这个闭环省事：</strong>人员流动频繁时，最容易出现“人离岗了权限还在”或“调岗后漏发通知”；每天自动巡检一次，几秒钟就能把异常全兜出来。',
           cardsRight: [
             {
               isHr: false,
-              badge: '调度中心 · 定时任务架构示例',
-              title: '【全天日报汇总】各部门今日业务日志已归档',
+              badge: '企微推送 · 日报次日复核示例',
+              title: '【日报次日复核巡检】已交 52 / 64，未交 12',
               rows: [
-                ['今日日报按时提交率', '98.8%'],
-                ['定时调度任务健康度', '全部绿灯运行'],
-                ['本地数据库备份状态', '已完成增量快照']
+                ['数据待核实', '初诊待核实 6 份 · 实收待核实 6 份'],
+                ['连续三天未交预警', '已自动列出名单并通知对应主管'],
+                ['管理人员汇总核对', '20 位负责人应报范围相符，通知齐全']
+              ]
+            },
+            {
+              isHr: true,
+              badge: '企微推送 · 名单与权限变动示例',
+              title: '【名单与权限变动提醒】检测到 4 项人员异动',
+              rows: [
+                ['新纳入 / 调岗', '新纳入 1 人 · 岗位或部门调整 1 人'],
+                ['离岗 / 考试漏发', '不在岗 2 人 · 考试无发送记录 1 人'],
+                ['安全原则', '请人工核对，检查不会自动扩大权限或补发']
               ]
             }
           ],
-          log: '展示说明：全部定时调度任务按日历规则自动运行，涵盖转正巡检、考评下发与日报汇总，异常实时告警。'
+          log: '运行机制：每天自动做日报复核和名单权限巡检，既省去人工逐个对名单的麻烦，又守住权限安全边界。'
         }
       };
 
@@ -518,18 +658,23 @@
           <div class="panel">
             <div class="panel-title">${m.leftTitle}</div>
             <div class="panel-sub">${m.leftSub}</div>
-            <div class="cron-grid">
+            <div class="flow-timeline">
               ${m.cards
                 .map(
                   (c) => `
-                <div class="cron-card">
-                  <div class="cron-t">${c.t}</div>
-                  <div class="cron-n">${c.n}</div>
-                  <div class="cron-s">${c.s}</div>
+                <div class="flow-step">
+                  <div class="flow-step-head">
+                    <span class="flow-t">${c.t}</span>
+                    <span class="flow-who">${c.who || ''}</span>
+                  </div>
+                  <div class="flow-n">${c.n}</div>
+                  <div class="flow-s">${c.s}</div>
                 </div>`
                 )
                 .join('')}
             </div>
+            <div class="flow-spacer"></div>
+            <div class="hr-value-box">${m.valueNote || ''}</div>
           </div>
 
           <div class="panel">
