@@ -11,7 +11,8 @@ window.SITE_CONFIG = {
   navLinks: [
     { label: "关于我", href: "#story" },
     { label: "项目案例", href: "#apps" },
-    { label: "技术栈", href: "#craft" }
+    { label: "技术栈", href: "#craft" },
+    { label: "工具", href: "https://winson.qd.je/tools/", external: true }
   ],
   navCta: {
     label: "联系我",
@@ -167,6 +168,32 @@ window.SITE_CONFIG = {
       { title: "Node.js 定时调度服务", sub: "Offer 自动发送 · 转正节点提醒 · 日报次日复核任务" },
       { title: "企业微信深度对接", sub: "组织架构与权限每小时核对 · 审批回调触发 · 定向推送" },
       { title: "轻量 Web 前端界面", sub: "少冗余包袱 · 筛选导出响应快 · 电脑和手机都顺手" }
+    ]
+  },
+
+  openToSection: {
+    kicker: "OPEN TO · 合作与交流",
+    title: "现在欢迎聊这些",
+    subtitle: "不管是具体的内部工具需求、企微提效难题，还是长期机会与技术交流，都可以直接找我聊。",
+    items: [
+      {
+        tag: "定制开发",
+        accent: "#38bdf8",
+        title: "内部系统与工具定制",
+        desc: "算薪、提成、经营看板或内部管理后台，从理清业务规则到上线交付，适合中小团队或业务部门快速落地可用系统。"
+      },
+      {
+        tag: "提效咨询",
+        accent: "#10b981",
+        title: "企微自动化与提效咨询",
+        desc: "梳理现有手工表格与审批流，对接企业微信实现自动推送、考勤与架构同步及日常巡检，把靠人盯的活做成自动跑。"
+      },
+      {
+        tag: "机会 & 交流",
+        accent: "#a855f7",
+        title: "长期机会 & 技术交流",
+        desc: "对有意思的团队和岗位机会保持开放；也随时欢迎同行交流系统架构、业务落地与独立开发经验。"
+      }
     ]
   },
 

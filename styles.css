@@ -1,14 +1,14 @@
 :root {
   color-scheme: dark;
   --bg-deep: #020308;
-  --glass-bg: rgba(16, 19, 30, 0.62);
-  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-bg: rgba(12, 15, 25, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.11);
   --glass-border-hover: rgba(255, 255, 255, 0.26);
   --accent: #38bdf8;
   --accent-blue: #2563eb;
   --text-primary: #f8fafc;
-  --text-secondary: rgba(226, 232, 240, 0.74);
-  --text-muted: rgba(148, 163, 184, 0.58);
+  --text-secondary: rgba(226, 232, 240, 0.8);
+  --text-muted: rgba(176, 192, 212, 0.74);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -47,6 +47,16 @@ body.modal-open {
     var(--bg-deep);
 }
 
+.aurora-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 100% 80% at 50% 40%, rgba(2, 4, 12, 0.72), rgba(2, 3, 8, 0.92));
+  opacity: var(--bg-dim, 0);
+  transition: opacity 0.18s linear;
+  pointer-events: none;
+}
+
 #aurora-canvas {
   width: 100%;
   height: 100%;
@@ -64,7 +74,8 @@ body.modal-open {
   z-index: 50;
   padding: 0 clamp(16px, 4vw, 48px);
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   pointer-events: none;
 }
 
@@ -119,7 +130,7 @@ body.modal-open {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: 24px;
 }
 
 .nav-link {
@@ -161,10 +172,11 @@ main {
 }
 
 .hero-stage {
-  min-height: min(82vh, 720px);
+  min-height: 100vh;
+  min-height: 100svh;
   max-width: 980px;
   margin: 0 auto;
-  padding: 112px 24px 52px;
+  padding: 112px 24px 116px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -423,7 +435,7 @@ main {
   gap: 40px;
   padding: 42px;
   border-radius: 32px;
-  background: linear-gradient(155deg, rgba(18, 22, 36, 0.78) 0%, rgba(9, 11, 19, 0.9) 100%);
+  background: linear-gradient(155deg, rgba(14, 18, 31, 0.88) 0%, rgba(8, 10, 18, 0.94) 100%);
   border: 1px solid rgba(255, 255, 255, 0.11);
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
   -webkit-backdrop-filter: saturate(160%) blur(24px);
@@ -643,8 +655,10 @@ main {
 .craft-tile {
   padding: 28px 32px;
   border-radius: 24px;
-  background: rgba(15, 18, 29, 0.62);
+  background: rgba(12, 15, 25, 0.78);
   border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
   transition: border-color 0.25s ease, transform 0.25s ease;
 }
 .craft-tile:hover {
@@ -662,6 +676,85 @@ main {
 .craft-tile-sub {
   font-size: 14px;
   color: var(--text-secondary);
+}
+
+/* =========================================================
+   SECTION 05: OPEN TO (COLLABORATION & OPPORTUNITIES)
+   ========================================================= */
+.open-to-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.open-to-card {
+  --card-accent: #38bdf8;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 28px 26px;
+  border-radius: 26px;
+  background: rgba(12, 15, 25, 0.8);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  transition: border-color 0.3s ease, transform 0.35s var(--ease-out-expo);
+}
+.open-to-card:hover {
+  border-color: var(--glass-border-hover);
+  transform: translateY(-4px);
+}
+
+.open-to-tag {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 980px;
+  background: color-mix(in srgb, var(--card-accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--card-accent) 34%, transparent);
+  color: var(--card-accent);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 18px;
+}
+
+.open-to-title {
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.open-to-desc {
+  font-size: 14.2px;
+  line-height: 1.72;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+  margin-bottom: 22px;
+  flex: 1;
+}
+
+.open-to-cta {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--card-accent);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.22s var(--ease-out-expo), opacity 0.2s ease;
+}
+.open-to-card:hover .open-to-cta {
+  transform: translateX(4px);
 }
 
 /* =========================================================
@@ -1015,7 +1108,8 @@ main {
   }
   .pillars-grid,
   .app-portal-card,
-  .craft-grid {
+  .craft-grid,
+  .open-to-grid {
     grid-template-columns: 1fr;
   }
   .app-portal-card {
@@ -1028,20 +1122,39 @@ main {
   }
 }
 
+.dock-mobile-label {
+  display: none;
+}
+
 @media (max-width: 600px) {
   .win-row {
     grid-template-columns: 1fr;
   }
   .macos-dock {
-    height: 52px;
-    gap: 6px;
-    padding: 0 8px;
+    height: 58px;
+    gap: 4px;
+    padding: 0 7px;
     border-radius: 18px;
   }
   .dock-item {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
+    width: 44px;
+    height: 46px;
+    border-radius: 11px;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px 2px;
+  }
+  .dock-item svg {
+    width: 17px;
+    height: 17px;
+  }
+  .dock-mobile-label {
+    display: block;
+    font-size: 9.5px;
+    font-weight: 500;
+    line-height: 1;
+    color: rgba(226, 232, 240, 0.84);
+    white-space: nowrap;
   }
   .dock-sep {
     display: none;
@@ -1396,6 +1509,117 @@ section[id], footer[id], a[id^="case-"] {
 }
 @media (max-width: 720px) {
   .nav-status-pill, .nav-icon-btn { display: none; }
+}
+
+/* Mobile Navigation Menu Button & Glass Drawer */
+.nav-menu-btn {
+  display: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.nav-menu-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.nav-menu-btn .menu-icon-close {
+  display: none;
+}
+.nav-menu-btn[aria-expanded="true"] .menu-icon-open {
+  display: none;
+}
+.nav-menu-btn[aria-expanded="true"] .menu-icon-close {
+  display: block;
+}
+
+.mobile-nav-drawer {
+  pointer-events: none;
+  width: min(880px, 100%);
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 22px;
+  background: rgba(11, 14, 24, 0.92);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px) scale(0.98);
+  transition: opacity 0.22s ease, transform 0.26s var(--ease-out-expo), visibility 0.22s ease;
+}
+.mobile-nav-drawer.is-open {
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+.mobile-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border-radius: 13px;
+  color: #f8fafc;
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+.mobile-nav-link:hover,
+.mobile-nav-link:active {
+  background: rgba(255, 255, 255, 0.08);
+}
+.mobile-nav-footer {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+.mobile-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #a7f3d0;
+  font-size: 12px;
+  font-weight: 500;
+}
+.mobile-github-link {
+  color: rgba(226, 232, 240, 0.85);
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 980px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+@media (max-width: 920px) {
+  .nav-menu-btn {
+    display: inline-flex;
+  }
+}
+@media (min-width: 921px) {
+  .mobile-nav-drawer {
+    display: none;
+  }
 }
 
 /* Clean, Spacious Case Card Typography & Preview Panels */

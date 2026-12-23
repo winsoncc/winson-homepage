@@ -161,11 +161,17 @@
     if (nd) nd.textContent = cfg.domainLabel;
   }
   if (Array.isArray(cfg.navLinks)) {
+    const renderNavLink = (item, cls) => {
+      const extAttr = item.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+      return `<a href="${item.href}"${extAttr} class="${cls}">${item.label}</a>`;
+    };
     const nl = document.getElementById('nav-links');
     if (nl) {
-      nl.innerHTML = cfg.navLinks
-        .map((item) => `<a href="${item.href}" class="nav-link">${item.label}</a>`)
-        .join('');
+      nl.innerHTML = cfg.navLinks.map((item) => renderNavLink(item, 'nav-link')).join('');
+    }
+    const mnl = document.getElementById('mobile-nav-links');
+    if (mnl) {
+      mnl.innerHTML = cfg.navLinks.map((item) => renderNavLink(item, 'mobile-nav-link')).join('');
     }
   }
   if (cfg.navCta && cfg.navCta.label) {
@@ -309,6 +315,28 @@
       .join('');
   }
 
+  // Hydrate Open To / Collaboration Section
+  const openToGrid = document.getElementById('opento-grid');
+  if (cfg.openToSection && openToGrid && Array.isArray(cfg.openToSection.items)) {
+    const ok = document.getElementById('opento-kicker');
+    const ot = document.getElementById('opento-title');
+    const os = document.getElementById('opento-subtitle');
+    if (ok && cfg.openToSection.kicker) ok.textContent = cfg.openToSection.kicker;
+    if (ot && cfg.openToSection.title) ot.textContent = cfg.openToSection.title;
+    if (os && cfg.openToSection.subtitle) os.textContent = cfg.openToSection.subtitle;
+    openToGrid.innerHTML = cfg.openToSection.items
+      .map(
+        (item) => `
+        <article class="open-to-card reveal-up" style="--card-accent:${item.accent || '#38bdf8'};">
+          <div class="open-to-tag">${item.tag}</div>
+          <h3 class="open-to-title">${item.title}</h3>
+          <p class="open-to-desc">${item.desc}</p>
+          <button type="button" class="open-to-cta" data-open-mail="true">聊聊这个方向 →</button>
+        </article>`
+      )
+      .join('');
+  }
+
   // Hydrate Contact & Footer
   const activeEmail = (cfg.contact && cfg.contact.email) || 'hello@winson.qd.je';
   if (cfg.contact) {
@@ -332,6 +360,8 @@
     if (ma) ma.textContent = activeEmail;
     if (ml) ml.setAttribute('href', `mailto:${activeEmail}`);
     if (dg && cfg.contact.github) dg.setAttribute('href', cfg.contact.github);
+    const mgh = document.getElementById('mobile-nav-github');
+    if (mgh && cfg.contact.github) mgh.setAttribute('href', cfg.contact.github);
     if (qrImg && cfg.contact.wechatQrImage) qrImg.setAttribute('src', cfg.contact.wechatQrImage);
     if (qrTip && cfg.contact.wechatTip) qrTip.textContent = cfg.contact.wechatTip;
     if (qrSub && cfg.contact.wechatSubTip) qrSub.textContent = cfg.contact.wechatSubTip;
@@ -355,9 +385,15 @@
   // =========================================================================
   const storyLines = Array.from(document.querySelectorAll('.story-line'));
   const topNav = document.getElementById('top-nav');
+  const auroraBackdrop = document.querySelector('.aurora-backdrop');
 
   function updateScrollEffects() {
     if (topNav) topNav.classList.toggle('is-scrolled', window.scrollY > 28);
+    if (auroraBackdrop) {
+      const vh = Math.max(1, window.innerHeight);
+      const dim = Math.min(0.56, Math.max(0, (window.scrollY - vh * 0.25) / (vh * 0.65)) * 0.56);
+      auroraBackdrop.style.setProperty('--bg-dim', dim.toFixed(3));
+    }
     if (!storyLines.length) return;
 
     const vh = window.innerHeight;
@@ -432,6 +468,15 @@
   // DUAL-MODE CONTACT MODAL (WECHAT QR + EMAIL)
   // =========================================================================
   const mailBackdrop = document.getElementById('mail-backdrop');
+  const navMenuBtn = document.getElementById('nav-menu-btn');
+  const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+
+  function setMobileMenuOpen(open) {
+    if (!navMenuBtn || !mobileNavDrawer) return;
+    navMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    mobileNavDrawer.classList.toggle('is-open', open);
+    mobileNavDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  }
 
   function openMailModal() {
     if (!mailBackdrop) return;
@@ -488,6 +533,19 @@
     const el = e.target && e.target.nodeType === 1 ? e.target : e.target ? e.target.parentElement : null;
     if (!el) return;
 
+    if (el.closest('#nav-menu-btn')) {
+      const isOpen = mobileNavDrawer && mobileNavDrawer.classList.contains('is-open');
+      setMobileMenuOpen(!isOpen);
+      return;
+    }
+    if (el.closest('.mobile-nav-link')) {
+      setMobileMenuOpen(false);
+      return;
+    }
+    if (mobileNavDrawer && mobileNavDrawer.classList.contains('is-open') && !el.closest('#mobile-nav-drawer') && !el.closest('#top-nav')) {
+      setMobileMenuOpen(false);
+    }
+
     const tabBtn = el.closest('[data-contact-tab]');
     if (tabBtn) {
       switchContactTab(tabBtn.getAttribute('data-contact-tab'));
@@ -495,6 +553,7 @@
     }
     if (el.closest('[data-open-mail="true"]')) {
       e.preventDefault();
+      setMobileMenuOpen(false);
       openMailModal();
       return;
     }
@@ -508,7 +567,10 @@
   });
 
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeMailModal();
+    if (e.key === 'Escape') {
+      closeMailModal();
+      setMobileMenuOpen(false);
+    }
   });
 
   // Scroll Reveal

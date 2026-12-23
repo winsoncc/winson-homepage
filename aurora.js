@@ -87,11 +87,11 @@
       float mGlow = exp(-length(p - mp) * 9.5) * 0.055;
       aurora += vec3(0.22, 0.56, 0.98) * mGlow;
 
-      col += aurora * (1.0 - smoothstep(0.15, 0.75, uScroll) * 0.55);
+      col += aurora * (1.0 - smoothstep(0.08, 0.42, uScroll) * 0.68);
 
       // 2. RADIANT PLANETARY ECLIPSE HORIZON ARC
       float planetRadius = 3.25;
-      vec2 planetCenter = vec2(mShift.x * 0.25, -planetRadius - 0.34 + scrollLift * 0.85);
+      vec2 planetCenter = vec2(mShift.x * 0.25, -planetRadius - 0.34 + scrollLift * 0.42);
       float dist = length(p - planetCenter) - planetRadius;
 
       float atmoWide = exp(-max(0.0, dist) * 4.2) * smoothstep(1.45, 0.1, abs(p.x));
@@ -99,7 +99,7 @@
       float rimCore  = exp(-abs(dist) * 68.0) * smoothstep(1.08, 0.0, abs(p.x));
       float rimInner = exp(-abs(dist) * 24.0) * smoothstep(1.18, 0.05, abs(p.x));
 
-      float fadeScroll = 1.0 - smoothstep(0.08, 0.58, uScroll) * 0.72;
+      float fadeScroll = 1.0 - smoothstep(0.04, 0.24, uScroll) * 0.88;
       col += vec3(0.10, 0.38, 0.92) * atmoWide * 0.62 * fadeScroll;
       col += vec3(0.25, 0.72, 1.00) * atmoMid  * 0.68 * fadeScroll;
       col += vec3(0.55, 0.86, 1.00) * rimInner * 0.75 * fadeScroll;
